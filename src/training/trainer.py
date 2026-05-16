@@ -62,7 +62,7 @@ class ClinicalTrainer:
 
         # Mixed precision only works on CUDA
         self.use_amp = self.mixed_precision and self.device.type == "cuda"
-        self.scaler = torch.cuda.amp.GradScaler(enabled=self.use_amp)
+        self.scaler = torch.amp.GradScaler("cuda", enabled=self.use_amp)
 
         self.model.to(self.device)
 

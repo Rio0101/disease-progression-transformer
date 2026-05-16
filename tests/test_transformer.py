@@ -55,8 +55,10 @@ def test_transformer_gradient_flow(small_transformer, sample_batch):
     small_transformer.train()
     output = small_transformer(sample_batch)
 
-    # Compute a simple scalar loss
-    loss = output.survival_logits.mean() + output.stage_6m_logits.mean()
+    # Compute a scalar loss that touches all three heads
+    loss = (output.survival_logits.mean()
+            + output.stage_6m_logits.mean()
+            + output.stage_12m_logits.mean())
     loss.backward()
 
     # All parameters that require grad should have a gradient

@@ -80,7 +80,7 @@ def sample_sequences():
         seqs.append(
             PatientSequence(
                 patient_id=f"P{i:04d}",
-                event_codes=list(range(3, 3 + L)),
+                event_codes=[(j % 7) + 1 for j in range(L)],  # codes 1-7, within vocab_size=10
                 event_types=[j % 4 for j in range(L)],
                 event_times=[float(d * 15) for d in range(L)],
                 lab_values=[0.0] * L,

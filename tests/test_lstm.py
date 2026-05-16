@@ -52,7 +52,9 @@ def test_lstm_gradient_flow(small_lstm, sample_batch):
     """Gradients should flow to all trainable parameters."""
     small_lstm.train()
     output = small_lstm(sample_batch)
-    loss = output.survival_logits.mean() + output.stage_6m_logits.mean()
+    loss = (output.survival_logits.mean()
+            + output.stage_6m_logits.mean()
+            + output.stage_12m_logits.mean())
     loss.backward()
 
     for name, param in small_lstm.named_parameters():
