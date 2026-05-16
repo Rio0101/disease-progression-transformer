@@ -1,0 +1,7 @@
+model:
+  model_type: "lstm"
+  hidden_size: 256
+  num_layers: 2
+  bidirectional: true
+training:
+  loss_type: "cox"

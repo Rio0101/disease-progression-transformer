@@ -1,0 +1,5 @@
+training:
+  task_weights:
+    survival: 1.0
+    stage_6m: 0.0
+    stage_12m: 0.0

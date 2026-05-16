@@ -1,0 +1,5 @@
+model:
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  dim_feedforward: 256

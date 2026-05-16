@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Linting
+.ruff_cache/
+
+# Data & artifacts
+data/synthetic/*.parquet
+data/processed/
+checkpoints/
+models/
+ablation_results/
+reports/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# ONNX & TorchServe artifacts
+*.onnx
+*.mar
+*.pt
+*.pth
+
+# Notebooks (outputs)
+notebooks/*.ipynb
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# Docker volumes
+.docker/
+
+# Env files
+.env
+*.env

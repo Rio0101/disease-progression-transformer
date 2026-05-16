@@ -1,0 +1,14 @@
+# TorchServe model configuration
+minWorkers: 1
+maxWorkers: 4
+batchSize: 32
+maxBatchDelay: 100
+
+handler: handler.py
+
+# Response timeout in seconds
+responseTimeout: 120
+
+# Model metadata
+modelName: "disease-progression-transformer"
+modelVersion: "1.0"

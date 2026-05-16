@@ -1,0 +1,50 @@
+model:
+  model_type: "transformer"
+  vocab_size: 94
+  num_event_types: 4
+  d_model: 128
+  n_heads: 8
+  n_layers: 4
+  dim_feedforward: 512
+  dropout: 0.1
+  max_seq_len: 128
+  temporal_encoding_type: "sinusoidal"
+  pooling_type: "cls"
+  num_stage_classes: 4
+  num_lab_codes: 10
+  survival_head_type: "cox"
+
+data:
+  max_seq_len: 128
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  warmup_steps: 200
+  total_steps: 5000
+  scheduler_type: "warmup_cosine"
+  accumulation_steps: 2
+  grad_clip: 1.0
+  mixed_precision: true
+  loss_type: "cox"
+  use_uncertainty_weighting: false
+  task_weights:
+    survival: 1.0
+    stage_6m: 0.5
+    stage_12m: 0.5
+  early_stopping_patience: 10
+  early_stopping_metric: "c_index"
+  log_every: 50
+
+evaluation:
+  eval_times: [90, 180, 365, 730]
+  n_calibration_bins: 10
+
+mlflow:
+  experiment_name: "disease-progression"
+  tracking_uri: "mlruns"
