@@ -194,7 +194,11 @@ class ClinicalTrainer:
             should_stop = False
             for cb in self.callbacks:
                 if hasattr(cb, "on_epoch_end"):
-                    result = cb.on_epoch_end(epoch, all_metrics)
+                    from src.training.callbacks import ModelCheckpoint
+                    if isinstance(cb, ModelCheckpoint):
+                        result = cb.on_epoch_end(epoch, all_metrics, self.model, self.optimizer)
+                    else:
+                        result = cb.on_epoch_end(epoch, all_metrics)
                     if isinstance(cb, EarlyStopping) and result:
                         should_stop = True
 
